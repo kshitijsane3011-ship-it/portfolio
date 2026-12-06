@@ -45,21 +45,6 @@ img{max-width:100%;display:block}
 .skip-intro{position:absolute;bottom:28px;right:28px;z-index:4;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.4);padding:9px 16px;border-radius:2px;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);transition:.3s}
 .skip-intro:hover{border-color:var(--red);color:var(--red)}
 
-/* ============ PART 2A: WHO'S WATCHING ============ */
-#whos{position:fixed;inset:0;z-index:900;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease}
-#whos.active{opacity:1;pointer-events:auto}
-#whos.leave{opacity:0;transform:scale(1.05)}
-#whos h1{font-weight:400;font-size:clamp(26px,4vw,48px);margin-bottom:44px}
-.profiles{display:flex;gap:clamp(14px,3vw,36px);flex-wrap:wrap;justify-content:center}
-.profile{text-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.profile .avatar{width:clamp(96px,14vw,150px);aspect-ratio:1;border-radius:4px;border:3px solid transparent;display:flex;align-items:center;justify-content:center;transition:border-color .25s;margin:0 auto 12px}
-.profile:hover{transform:scale(1.06)}
-.profile:hover .avatar{border-color:#fff}
-.profile .label{color:var(--gray);font-size:15px;transition:color .25s}
-.profile:hover .label{color:#fff}
-.av-blue{background:#1e6fd9}.av-red{background:#E50914}.av-yellow{background:#f5c518}.av-green{background:#2bb673}
-.avatar svg{width:52%;height:52%;fill:rgba(255,255,255,.95)}
-
 /* ============ PART 2B: BROWSE ============ */
 #browse{opacity:0;transition:opacity .9s ease}
 #browse.active{opacity:1}
@@ -278,6 +263,16 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01s!important}
 }
+
+/* Silver cinematic refresh */
+:root{--black:#08090a;--card:#111315;--white:#f0f1f2;--gray:#a9adb3;--red:#d52c39}
+body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-gradient(115deg,#fff,#90959c 58%,#e5e7eb);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.avatar-circle{background:linear-gradient(145deg,#d1d5db,#454a51);color:#08090a}.hero-bg{background:radial-gradient(ellipse at 78% 38%,#30353b 0%,#111316 34%,#08090a 72%)}
+.hero-orbit{position:absolute;right:6%;top:12%;width:min(43vw,540px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff13;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 35px,#ffffff0b 36px 37px);mask-image:linear-gradient(#000 60%,transparent);animation:floatArt 8s ease-in-out infinite}.hero-chip{width:55%;color:#a6adb7;filter:drop-shadow(0 0 20px #aab4c844)}
+@keyframes floatArt{50%{transform:translateY(-12px)}}
+.tile,.edu-card,.exp-card,.skill-group,.top-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#24272b,#0c0d0f 75%);border:1px solid #b0b8c12b}.tile::before{background:linear-gradient(110deg,#141619,transparent),radial-gradient(ellipse at 90% 10%,#bfc7d02b,transparent 70%)}
+.visual-art{position:absolute;top:12px;right:12px;width:88px;height:88px;color:#c6cbd3;opacity:.23;pointer-events:none;transition:transform .55s,opacity .55s}.tile .visual-art{width:105px;height:105px;top:8px;right:12px;opacity:.42}.tile:hover .visual-art,.edu-card:hover .visual-art,.exp-card:hover .visual-art,.skill-group:hover .visual-art{transform:translateY(-5px) rotate(-7deg);opacity:.7}.tile .tag,.tile h3,.tile .sub{position:relative;z-index:2}.edu-card .visual-art,.exp-card .visual-art{opacity:.55;position:relative;top:auto;right:auto;width:54px;height:54px;margin-bottom:16px}.skill-group .visual-art{width:36px;height:36px;top:12px}.skill-group h4{padding-right:30px}.poster-bg{background:radial-gradient(ellipse at 50% 30%,#343940,#101214 65%,#08090a)}.poster-inner{--accent:#c5cad0!important}.poster-art{align-items:flex-start;padding-top:24%;opacity:.72}.poster-icon{width:65%;height:auto;filter:drop-shadow(0 0 14px #bac4d533)}.poster:hover,.poster:focus-within{transform:translateY(-5px) scale(1.035)}.poster:focus .poster-overlay,.poster:focus-within .poster-overlay{opacity:1}.poster:focus .poster-band{opacity:0}.cert-thumb img{object-fit:contain;background:#151719}.cert-tile{background:linear-gradient(145deg,#24272b,#101113);border-color:#ffffff20}.exp-card{border-left:2px solid var(--red)}.row-title{color:#e0e3e7}.row-title::before{content:'';display:inline-block;width:3px;height:.85em;background:var(--red);margin-right:10px}.row{scroll-margin-top:85px}.row-arrow:focus-visible{opacity:1}.nav-menu.open{display:flex;position:absolute;top:var(--nav-h);right:4%;flex-direction:column;background:#151719;padding:22px;border:1px solid #555;border-radius:8px}.cert-open{color:#ddd;text-decoration:underline;font-size:13px}.modal-box{max-height:95vh;overflow:auto}.modal-box img{object-fit:contain}.edu-grid,.exp-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+@media(max-width:700px){.hero-orbit{width:78vw;right:-20%;top:7%;opacity:.42}.hero{min-height:470px}.poster:hover{transform:none}.hero-content{max-width:100%}.nav-menu.open{max-height:80vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -300,29 +295,6 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
   <canvas id="dotText" aria-label="My Portfolio" role="img"></canvas>
   <p class="intro-sub" id="introSub">ENTC Engineer / Embedded Systems / Web Developer</p>
   <button class="skip-intro" id="skipIntro">Skip Intro</button>
-</div>
-
-<!-- ================= PART 2A: WHO'S WATCHING ================= -->
-<div id="whos" aria-label="Choose a profile">
-  <h1>Who's Watching?</h1>
-  <div class="profiles">
-    <button class="profile" data-profile="Developer">
-      <div class="avatar av-blue"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg></div>
-      <div class="label">Developer</div>
-    </button>
-    <button class="profile" data-profile="Recruiter">
-      <div class="avatar av-red"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg></div>
-      <div class="label">Recruiter</div>
-    </button>
-    <button class="profile" data-profile="Designer">
-      <div class="avatar av-yellow"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg></div>
-      <div class="label">Designer</div>
-    </button>
-    <button class="profile" data-profile="Guest">
-      <div class="avatar av-green"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg></div>
-      <div class="label">Guest</div>
-    </button>
-  </div>
 </div>
 
 <!-- ================= PART 2B: BROWSE ================= -->
@@ -351,7 +323,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
 
   <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"></div><div class="hero-orbit" aria-hidden="true"><svg class="hero-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></div>
     <div class="hero-content">
       <div class="hero-kicker">ENTC Engineering Student &bull; Web Developer</div>
       <h1 class="hero-title">Kshitij Sane</h1>
@@ -378,11 +350,11 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
       <div class="row-wrap">
         <button class="row-arrow left" aria-label="Scroll left">&#8249;</button>
         <div class="row-track">
-          <a href="#education" class="tile"><span class="tag">Chapter 01</span><h3>My Education</h3><p class="sub">B.Tech ENTC &bull; CBSE XII &amp; X</p></a>
-          <a href="#experience" class="tile"><span class="tag">Chapter 02</span><h3>My Experience</h3><p class="sub">Embedded Systems Intern &bull; Workshop</p></a>
-          <a href="#achievements" class="tile"><span class="tag">Chapter 03</span><h3>My Achievements</h3><p class="sub">Certifications &amp; Workshops</p></a>
-          <a href="#skills" class="tile"><span class="tag">Chapter 04</span><h3>My Skills</h3><p class="sub">Programming, Embedded, Tools</p></a>
-          <a href="#projects" class="tile"><span class="tag">Chapter 05</span><h3>My Projects</h3><p class="sub">Six embedded &amp; AI concepts</p></a>
+          <a href="#education" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Z"/><path d="M5 8h4M5 11h4m6-3h4m-4 3h4"/></svg><span class="tag">Chapter 01</span><h3>My Education</h3><p class="sub">B.Tech ENTC &bull; CBSE XII &amp; X</p></a>
+          <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Chapter 02</span><h3>My Experience</h3><p class="sub">Embedded Systems &bull; AI Web Development</p></a>
+          <a href="#achievements" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Chapter 03</span><h3>My Achievements</h3><p class="sub">Certifications &amp; Workshops</p></a>
+          <a href="#skills" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg><span class="tag">Chapter 04</span><h3>My Skills</h3><p class="sub">Programming, Embedded, Tools</p></a>
+          <a href="#projects" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M1 11v5m22-5v5M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg><span class="tag">Chapter 05</span><h3>My Projects</h3><p class="sub">Six embedded &amp; AI concepts</p></a>
         </div>
         <button class="row-arrow right" aria-label="Scroll right">&#8250;</button>
       </div>
@@ -394,11 +366,12 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
       <div class="row-wrap">
         <button class="row-arrow left" aria-label="Scroll left">&#8249;</button>
         <div class="row-track">
-          <a href="#education" class="tile"><span class="tag">Episode 01</span><h3>B.Tech Electronics &amp; Telecommunication Engineering</h3></a>
-          <a href="#experience" class="tile"><span class="tag">Episode 02</span><h3>Embedded Systems Internship at IGTR</h3></a>
-          <a href="#experience" class="tile"><span class="tag">Episode 03</span><h3>AI, Robotics &amp; Electronics Workshop</h3></a>
-          <a href="#projects" class="tile"><span class="tag">Episode 04</span><h3>Technical Projects</h3></a>
-          <a href="#achievements" class="tile"><span class="tag">Episode 05</span><h3>Certifications</h3></a>
+          <a href="#education" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Z"/><path d="M5 8h4M5 11h4m6-3h4m-4 3h4"/></svg><span class="tag">Episode 01</span><h3>B.Tech Electronics &amp; Telecommunication Engineering</h3></a>
+          <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Episode 02</span><h3>Embedded Systems Internship at IGTR</h3></a>
+          <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Episode 06</span><h3>AI Web Development Internship</h3><p class="sub">InAmigos Foundation</p></a>
+          <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Episode 03</span><h3>AI, Robotics &amp; Electronics Workshop</h3></a>
+          <a href="#projects" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M1 11v5m22-5v5M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg><span class="tag">Episode 04</span><h3>Technical Projects</h3></a>
+          <a href="#achievements" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Episode 05</span><h3>Certifications</h3></a>
         </div>
         <button class="row-arrow right" aria-label="Scroll right">&#8250;</button>
       </div>
@@ -410,27 +383,27 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
       <div class="row-wrap">
         <button class="row-arrow left" aria-label="Scroll left">&#8249;</button>
         <div class="row-track">
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Programming</h4>
             <div class="logos"><span class="logo-chip">C</span><span class="logo-chip">C++</span><span class="logo-chip">Python</span></div>
           </div>
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Web Development</h4>
             <div class="logos"><span class="logo-chip">HTML</span><span class="logo-chip">CSS</span><span class="logo-chip">JavaScript</span></div>
           </div>
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Embedded Systems</h4>
             <div class="logos"><span class="logo-chip">Arduino</span><span class="logo-chip">ESP32</span><span class="logo-chip">Blynk</span></div>
           </div>
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Hardware &amp; Electronics</h4>
             <div class="logos"><span class="logo-chip">Sensors</span><span class="logo-chip">Microcontrollers</span></div>
           </div>
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Tools</h4>
             <div class="logos"><span class="logo-chip">Git</span><span class="logo-chip">GitHub</span><span class="logo-chip">VS Code</span><span class="logo-chip">MATLAB</span></div>
           </div>
-          <div class="skill-group">
+          <div class="skill-group"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg>
             <h4>Professional Skills</h4>
             <div class="soft-skills">
               <span class="pill">Problem Solving</span><span class="pill">Teamwork</span><span class="pill">Communication</span><span class="pill">Adaptability</span><span class="pill">Willingness to Learn</span>
@@ -454,7 +427,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#0c1c33;--accent:#6fa8e8">
               <div class="poster-bg"></div>
-              <div class="poster-art">SD</div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 2-6h12l2 6M3 11h18v8H3zM5 19v2m14-2v2M6 15h3m6 0h3"/></svg></div>
               <div class="poster-band"><div class="cat">Prototype &bull; Automotive Safety</div><h3>SmartDrive &ndash; Driver Behaviour Monitoring &amp; Insurance Risk Assessment</h3></div>
               <div class="poster-overlay">
                 <div class="cat">Prototype &bull; Automotive Safety</div>
@@ -469,7 +442,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#1e1033;--accent:#b49cf0">
               <div class="poster-bg"></div>
-              <div class="poster-art">DB</div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M1 11v5m22-5v5M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg></div>
               <div class="poster-band"><div class="cat">Embedded &bull; Desktop</div><h3>Desk Buddy &ndash; AI Desktop Assistant</h3></div>
               <div class="poster-overlay">
                 <div class="cat">Embedded &bull; Desktop</div>
@@ -484,13 +457,13 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#1d1a07;--accent:#d8b84a">
               <div class="poster-bg"></div>
-              <div class="poster-art">GI</div>
-              <div class="poster-band"><div class="cat">Computer Vision &bull; Automation</div><h3>Garlic Impurity Detection &amp; Sorting System</h3></div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div class="poster-band"><div class="cat">Computer Vision &bull; Anomaly Detection</div><h3>Garlic Impurity Detection System</h3></div>
               <div class="poster-overlay">
-                <div class="cat">Computer Vision &bull; Automation</div>
-                <h3>Garlic Impurity Detection &amp; Sorting System</h3>
-                <p>A computer-vision concept that identifies impurities in garlic and supports automated sorting.</p>
-                <div class="stack"><span>Python</span><span>Computer Vision</span><span>Anomalib / PatchCore</span><span>ESP32</span><span>Servo Motor</span><span>Blynk</span></div>
+                <div class="cat">Computer Vision &bull; Anomaly Detection</div>
+                <h3>Garlic Impurity Detection System</h3>
+                <p>A computer-vision concept that identifies impurities in garlic using anomaly detection.</p>
+                <div class="stack"><span>Python</span><span>Computer Vision</span><span>Anomalib / PatchCore</span><span>ESP32</span><span>Blynk</span></div>
                 <span class="mini-btn">Prototype Concept</span>
               </div>
             </div>
@@ -499,7 +472,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#2a0d12;--accent:#e0707e">
               <div class="poster-bg"></div>
-              <div class="poster-art">HM</div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z"/><path d="M3 12h5l2-4 3 8 2-4h6"/></svg></div>
               <div class="poster-band"><div class="cat">Health &bull; Sensors</div><h3>Smart Health Monitoring System</h3></div>
               <div class="poster-overlay">
                 <div class="cat">Health &bull; Sensors</div>
@@ -514,7 +487,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#062a2e;--accent:#4fc3cc">
               <div class="poster-bg"></div>
-              <div class="poster-art">WQ</div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C9 7 4 12 4 16a8 8 0 0 0 16 0c0-4-5-9-8-14Z M8 16a4 4 0 0 0 4 4"/></svg></div>
               <div class="poster-band"><div class="cat">IoT &bull; Environment</div><h3>Water Quality Checking &amp; Alert System</h3></div>
               <div class="poster-overlay">
                 <div class="cat">IoT &bull; Environment</div>
@@ -529,7 +502,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <article class="poster">
             <div class="poster-inner" style="--tint:#0f2414;--accent:#7fd096">
               <div class="poster-bg"></div>
-              <div class="poster-art">AQ</div>
+              <div class="poster-art"><svg class="poster-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10C4 9 5 1 10 2c4 0 5 4 2 8Zm2 2c5-6 12 0 7 4-3 3-7 0-7-4Zm-3 2c3 8-5 11-8 6-2-4 2-7 8-6Z"/></svg></div>
               <div class="poster-band"><div class="cat">IoT &bull; Smart Building</div><h3>AtomQuest &ndash; Smart Ventilation System</h3></div>
               <div class="poster-overlay">
                 <div class="cat">IoT &bull; Smart Building</div>
@@ -550,7 +523,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
     <section class="row" id="education">
       <div class="row-head"><h2 class="row-title big">My Education</h2></div>
       <div class="edu-grid">
-        <div class="edu-card reveal">
+        <div class="edu-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <div class="edu-level">Bachelor of Technology</div>
           <h3>B.Tech in Electronics &amp; Telecommunication Engineering (ENTC)</h3>
           <p class="edu-meta"><strong>Institution:</strong> Deogiri Institute of Engineering and Management Studies (DIEMS)</p>
@@ -558,7 +531,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <p class="edu-meta"><strong>Duration:</strong> 2023&ndash;2027</p>
           <div class="edu-marks"><span class="val">CGPA: 7.03</span><span class="lbl">Current, up to 6th Sem</span></div>
         </div>
-        <div class="edu-card reveal">
+        <div class="edu-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Z"/><path d="M5 8h4M5 11h4m6-3h4m-4 3h4"/></svg>
           <div class="edu-level">Higher Secondary Education</div>
           <h3>Class XII</h3>
           <p class="edu-meta"><strong>Board:</strong> CBSE</p>
@@ -566,7 +539,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
           <p class="edu-meta"><strong>Year:</strong> 2022</p>
           <div class="edu-marks"><span class="val">63.2%</span><span class="lbl">Percentage</span></div>
         </div>
-        <div class="edu-card reveal">
+        <div class="edu-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Z"/><path d="M5 8h4M5 11h4m6-3h4m-4 3h4"/></svg>
           <div class="edu-level">Secondary Education</div>
           <h3>Class X</h3>
           <p class="edu-meta"><strong>Board:</strong> CBSE</p>
@@ -579,10 +552,10 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
 
     <!-- ROW 6: CERTIFIED -->
     <section class="row" id="achievements">
-      <div class="row-head"><h2 class="row-title">Certified</h2></div>
+      <div class="row-head"><h2 class="row-title">Certified</h2><span class="row-note" id="certCount">5 certificates</span></div>
       <div class="row-wrap">
         <button class="row-arrow left" aria-label="Scroll left">&#8249;</button>
-        <div class="row-track">
+        <div class="row-track" id="certificateTrack">
           <button class="cert-tile" data-src="certificates/matlab-onramp.jpg" data-title="MATLAB Onramp &ndash; MathWorks">
             <div class="cert-thumb"><img src="certificates/matlab-onramp.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
             <div class="cert-info"><div class="org">MathWorks</div><h3>MATLAB Onramp</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
@@ -612,14 +585,21 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
     <section class="row" id="experience">
       <div class="row-head"><h2 class="row-title">Experience &mdash; Behind the Scenes</h2></div>
       <div class="exp-list">
-        <div class="exp-card reveal">
+        <div class="exp-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
+          <div class="exp-ep">Internship</div>
+          <h3>AI Web Development Intern</h3>
+          <p class="meta">InAmigos Foundation &bull; October – November 2026</p>
+          <p>Internship focused on AI-assisted web development and exploring modern web technologies.</p>
+          <div class="exp-facts"><span class="pill">AI Web Development</span><span class="pill">Internship</span></div>
+        </div>
+        <div class="exp-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <div class="exp-ep">Embedded Systems Intern</div>
           <h3>Embedded Systems Intern</h3>
           <p class="meta">IGTR, Aurangabad / Chhatrapati Sambhajinagar</p>
           <p>Internship experience focused on learning and working around embedded systems.</p>
           <div class="exp-facts"><span class="pill">15 Days</span><span class="pill">Embedded Systems</span></div>
         </div>
-        <div class="exp-card reveal">
+        <div class="exp-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <div class="exp-ep">Workshop</div>
           <h3>AI, Robotics &amp; Electronics Workshop</h3>
           <p class="meta">Royal Oaks World High School</p>
@@ -663,6 +643,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
         <div class="j-item"><div class="j-ep">B.Tech</div><div class="j-year">2023</div><div class="j-text">Started B.Tech ENTC<small>DIEMS, DBATU</small></div></div>
         <div class="j-item"><div class="j-ep">Internship</div><div class="j-year">2026</div><div class="j-text">Embedded Systems Internship<small>IGTR</small></div></div>
         <div class="j-item"><div class="j-ep">Workshop</div><div class="j-year">2026</div><div class="j-text">AI, Robotics &amp; Electronics Workshop<small>Royal Oaks World High School</small></div></div>
+        <div class="j-item"><div class="j-ep">Internship</div><div class="j-year">2026</div><div class="j-text">AI Web Development Internship<small>InAmigos Foundation</small></div></div>
         <div class="j-item"><div class="j-ep">Expected</div><div class="j-year">2027</div><div class="j-text">Expected completion of B.Tech ENTC<small>DIEMS, DBATU</small></div></div>
       </div>
     </section>
@@ -718,7 +699,7 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
 <div id="certModal" class="modal" hidden>
   <div class="modal-box">
     <button class="modal-close" id="certClose" aria-label="Close">&times;</button>
-    <h3 class="modal-title" id="certTitle"></h3>
+    <h3 class="modal-title" id="certTitle"></h3><a id="certOpen" class="cert-open" target="_blank" rel="noopener">Open original file</a>
     <img id="certImg" alt="Certificate" hidden>
     <iframe id="certFrame" title="Certificate" hidden></iframe>
     <p class="modal-msg" id="certMsg" hidden></p>
@@ -841,36 +822,21 @@ footer{border-top:1px solid #151515;padding:34px 4% 40px;display:flex;flex-wrap:
       if(done) return; done = true;
       running = false;
       intro.classList.add('out');
-      setTimeout(() => { intro.style.display = 'none'; showWhos(); }, 1000);
+      enterBrowse();
+      setTimeout(() => { intro.style.display = 'none'; }, 900);
     }
-    setTimeout(endIntro, 4500);
+    setTimeout(endIntro, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3200);
     document.getElementById('skipIntro').addEventListener('click', endIntro);
   }
 })();
 
-/* ============ WHO'S WATCHING ============ */
-let whosTimer = null, entered = false;
-function showWhos(){
-  document.getElementById('whos').classList.add('active');
-  whosTimer = setTimeout(() => enterBrowse(), 2600);
-}
-document.querySelectorAll('.profile').forEach(btn => {
-  btn.addEventListener('click', () => { clearTimeout(whosTimer); enterBrowse(); });
-});
+/* Direct entry */
+let entered = false;
 function enterBrowse(){
   if(entered) return; entered = true;
-  const w = document.getElementById('whos');
-  w.classList.add('leave');
-  const pt = document.getElementById('pt');
-  pt.classList.add('on');
-  setTimeout(() => {
-    w.style.display = 'none';
-    document.getElementById('browse').classList.add('active');
-    pt.classList.remove('on');
-    revealObserve();
-  }, 600);
+  document.getElementById('browse').classList.add('active');
+  revealObserve();
 }
-
 /* ============ NAVBAR ============ */
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40), {passive:true});
@@ -888,7 +854,8 @@ const secObs = new IntersectionObserver(entries => {
   const el = document.getElementById(id);
   if(el) secObs.observe(el);
 });
-document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('projects').scrollIntoView({behavior:'smooth'}));
+document.getElementById('menuToggle').addEventListener('click', () => document.querySelector('.nav-menu').classList.toggle('open'));
+sectionLinks.forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav-menu').classList.remove('open')));
 document.getElementById('searchBtn').addEventListener('click', () => document.getElementById('projects').scrollIntoView({behavior:'smooth'}));
 
 /* ============ ROW CAROUSELS: arrows, drag, keyboard ============ */
@@ -932,7 +899,8 @@ function openCert(src, title){
   if(/^https?:\/\//i.test(src) && !/\.(jpe?g|png|webp|gif|pdf)(\?|#|$)/i.test(src)){
     window.open(src, '_blank', 'noopener'); return;
   }
-  certTitle.innerHTML = title;
+  certTitle.textContent = title;
+  document.getElementById("certOpen").href = src;
   certImg.hidden = true; certFrame.hidden = true; certMsg.hidden = true;
   if(/\.pdf(\?|#|$)/i.test(src)){
     certFrame.src = src; certFrame.hidden = false;
@@ -952,9 +920,28 @@ function closeCert(){
   certFrame.src = '';
   document.body.style.overflow = '';
 }
-document.querySelectorAll('.cert-tile').forEach(tile => {
-  tile.addEventListener('click', () => openCert(tile.dataset.src, tile.dataset.title));
-});
+const certTrack = document.getElementById('certificateTrack');
+certTrack.addEventListener('click', e => {const tile=e.target.closest('.cert-tile'); if(tile) openCert(tile.dataset.src,tile.dataset.title);});
+// Optional manifest: add certificate filenames in certificates.json next to index.html.
+fetch('./certificates.json').then(r=>{if(!r.ok) throw Error('No manifest');return r.json();}).then(items=>{
+  if(!Array.isArray(items)) return;
+  for(const item of items){
+    if(!item || typeof item.file!=='string' || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(item.file) || /[\\/]/.test(item.file)) continue;
+    const src='certificates/'+encodeURIComponent(item.file);
+    if([...certTrack.querySelectorAll('.cert-tile')].some(t=>decodeURIComponent(t.dataset.src)===decodeURIComponent(src))) continue;
+    const tile=document.createElement('button'); tile.className='cert-tile'; tile.dataset.src=src; tile.dataset.title=item.title||item.file;
+    const thumb=document.createElement('div');thumb.className='cert-thumb';
+    const fallback=document.createElement('span');fallback.textContent=/\.pdf$/i.test(item.file)?'PDF certificate':'Certificate';thumb.append(fallback);
+    if(!/\.pdf$/i.test(item.file)){const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();thumb.append(img);}
+    const info=document.createElement('div');info.className='cert-info';
+    const org=document.createElement('div');org.className='org';org.textContent=item.org||'Certificate';
+    const title=document.createElement('h3');title.textContent=tile.dataset.title;
+    const cta=document.createElement('div');cta.className='cert-cta';cta.textContent='▶ View certificate';
+    info.append(org,title,cta);tile.append(thumb,info);certTrack.append(tile);
+  }
+  document.getElementById('certCount').textContent=certTrack.querySelectorAll('.cert-tile').length+' certificates';
+}).catch(()=>{});
+document.querySelectorAll('.poster').forEach(p=>{p.tabIndex=0;p.addEventListener('click',()=>p.focus());});
 document.getElementById('certClose').addEventListener('click', closeCert);
 modal.addEventListener('click', e => { if(e.target === modal) closeCert(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.hidden) closeCert(); });
