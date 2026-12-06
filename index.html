@@ -273,6 +273,8 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
 .tile,.edu-card,.exp-card,.skill-group,.top-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#24272b,#0c0d0f 75%);border:1px solid #b0b8c12b}.tile::before{background:linear-gradient(110deg,#141619,transparent),radial-gradient(ellipse at 90% 10%,#bfc7d02b,transparent 70%)}
 .visual-art{position:absolute;top:12px;right:12px;width:88px;height:88px;color:#c6cbd3;opacity:.23;pointer-events:none;transition:transform .55s,opacity .55s}.tile .visual-art{width:105px;height:105px;top:8px;right:12px;opacity:.42}.tile:hover .visual-art,.edu-card:hover .visual-art,.exp-card:hover .visual-art,.skill-group:hover .visual-art{transform:translateY(-5px) rotate(-7deg);opacity:.7}.tile .tag,.tile h3,.tile .sub{position:relative;z-index:2}.edu-card .visual-art,.exp-card .visual-art{opacity:.55;position:relative;top:auto;right:auto;width:54px;height:54px;margin-bottom:16px}.skill-group .visual-art{width:36px;height:36px;top:12px}.skill-group h4{padding-right:30px}.poster-bg{background:radial-gradient(ellipse at 50% 30%,#343940,#101214 65%,#08090a)}.poster-inner{--accent:#c5cad0!important}.poster-art{align-items:flex-start;padding-top:24%;opacity:.72}.poster-icon{width:65%;height:auto;filter:drop-shadow(0 0 14px #bac4d533)}.poster:hover,.poster:focus-within{transform:translateY(-5px) scale(1.035)}.poster:focus .poster-overlay,.poster:focus-within .poster-overlay{opacity:1}.poster:focus .poster-band{opacity:0}.cert-thumb img{object-fit:contain;background:#151719}.cert-tile{background:linear-gradient(145deg,#24272b,#101113);border-color:#ffffff20}.exp-card{border-left:2px solid var(--red)}.row-title{color:#e0e3e7}.row-title::before{content:'';display:inline-block;width:3px;height:.85em;background:var(--red);margin-right:10px}.row{scroll-margin-top:85px}.row-arrow:focus-visible{opacity:1}.nav-menu.open{display:flex;position:absolute;top:var(--nav-h);right:4%;flex-direction:column;background:#151719;padding:22px;border:1px solid #555;border-radius:8px}.cert-open{color:#ddd;text-decoration:underline;font-size:13px}.modal-box{max-height:95vh;overflow:auto}.modal-box img{object-fit:contain}.edu-grid,.exp-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 @media(max-width:700px){.hero-orbit{width:78vw;right:-20%;top:7%;opacity:.42}.hero{min-height:470px}.poster:hover{transform:none}.hero-content{max-width:100%}.nav-menu.open{max-height:80vh;overflow:auto}}
+
+.credential-symbol{font:30px var(--display);color:#bfc4ca;margin-bottom:12px}.experience-docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.doc-button{border:1px solid #646870;background:linear-gradient(145deg,#272a2f,#151719);padding:10px 13px;border-radius:6px;font-size:12px;color:#eee;text-align:left;transition:.25s}.doc-button:hover,.doc-button:focus-visible{border-color:var(--red);transform:translateY(-2px)}.cert-description{font-size:12px;color:#b8bcc3;margin-top:8px;white-space:normal}.cert-tile .cert-info{width:100%}.cert-thumb{height:180px}.cert-tile{min-height:300px}.cert-tile .cert-cta{margin-top:12px}.nav-menu{gap:13px;font-size:13px}@media(max-width:1180px){.nav-menu{display:none}.menu-toggle{display:block}}.modal-box{padding-top:12px}.modal-close{top:0;z-index:2}
 </style>
 </head>
 <body>
@@ -306,7 +308,7 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#certifications">Certificates</a></li><li><a href="#participation">Participation</a></li><li><a href="#achievements">Achievements</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#about">About</a></li>
@@ -352,7 +354,7 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
         <div class="row-track">
           <a href="#education" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Z"/><path d="M5 8h4M5 11h4m6-3h4m-4 3h4"/></svg><span class="tag">Chapter 01</span><h3>My Education</h3><p class="sub">B.Tech ENTC &bull; CBSE XII &amp; X</p></a>
           <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Chapter 02</span><h3>My Experience</h3><p class="sub">Embedded Systems &bull; AI Web Development</p></a>
-          <a href="#achievements" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Chapter 03</span><h3>My Achievements</h3><p class="sub">Certifications &amp; Workshops</p></a>
+          <a href="#certifications" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Chapter 03</span><h3>My Credentials</h3><p class="sub">Certificates &amp; Participation</p></a>
           <a href="#skills" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 7h20M9 11l-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></svg><span class="tag">Chapter 04</span><h3>My Skills</h3><p class="sub">Programming, Embedded, Tools</p></a>
           <a href="#projects" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M1 11v5m22-5v5M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg><span class="tag">Chapter 05</span><h3>My Projects</h3><p class="sub">Six embedded &amp; AI concepts</p></a>
         </div>
@@ -371,7 +373,7 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
           <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Episode 06</span><h3>AI Web Development Internship</h3><p class="sub">InAmigos Foundation</p></a>
           <a href="#experience" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span class="tag">Episode 03</span><h3>AI, Robotics &amp; Electronics Workshop</h3></a>
           <a href="#projects" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M1 11v5m22-5v5M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg><span class="tag">Episode 04</span><h3>Technical Projects</h3></a>
-          <a href="#achievements" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Episode 05</span><h3>Certifications</h3></a>
+          <a href="#certifications" class="tile"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg><span class="tag">Episode 05</span><h3>Certifications</h3></a>
         </div>
         <button class="row-arrow right" aria-label="Scroll right">&#8250;</button>
       </div>
@@ -550,37 +552,8 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
       </div>
     </section>
 
-    <!-- ROW 6: CERTIFIED -->
-    <section class="row" id="achievements">
-      <div class="row-head"><h2 class="row-title">Certified</h2><span class="row-note" id="certCount">5 certificates</span></div>
-      <div class="row-wrap">
-        <button class="row-arrow left" aria-label="Scroll left">&#8249;</button>
-        <div class="row-track" id="certificateTrack">
-          <button class="cert-tile" data-src="certificates/matlab-onramp.jpg" data-title="MATLAB Onramp &ndash; MathWorks">
-            <div class="cert-thumb"><img src="certificates/matlab-onramp.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
-            <div class="cert-info"><div class="org">MathWorks</div><h3>MATLAB Onramp</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
-          </button>
-          <button class="cert-tile" data-src="certificates/cisco-networking-basics.jpg" data-title="Networking Basics &ndash; Cisco">
-            <div class="cert-thumb"><img src="certificates/cisco-networking-basics.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
-            <div class="cert-info"><div class="org">Cisco</div><h3>Networking Basics</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
-          </button>
-          <button class="cert-tile" data-src="certificates/cisco-python-essentials.jpg" data-title="Python Essentials &ndash; Cisco">
-            <div class="cert-thumb"><img src="certificates/cisco-python-essentials.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
-            <div class="cert-info"><div class="org">Cisco</div><h3>Python Essentials</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
-          </button>
-          <button class="cert-tile" data-src="certificates/igtr-embedded-internship.jpg" data-title="Embedded Systems Internship &ndash; IGTR">
-            <div class="cert-thumb"><img src="certificates/igtr-embedded-internship.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
-            <div class="cert-info"><div class="org">IGTR, Aurangabad</div><h3>Embedded Systems Internship Certificate</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
-          </button>
-          <button class="cert-tile" data-src="certificates/royal-oaks-workshop.jpg" data-title="AI, Robotics &amp; Electronics Workshop &ndash; Royal Oaks">
-            <div class="cert-thumb"><img src="certificates/royal-oaks-workshop.jpg" alt="" onerror="this.remove()"><span>Certificate</span></div>
-            <div class="cert-info"><div class="org">Royal Oaks World High School</div><h3>AI, Robotics &amp; Electronics Workshop Certificate</h3><div class="cert-cta">&#9654; Click to see certificate</div></div>
-          </button>
-        </div>
-        <button class="row-arrow right" aria-label="Scroll right">&#8250;</button>
-      </div>
-    </section>
-
+<section class="row" id="certifications"><div class="row-head"><h2 class="row-title big">Technical Certificates</h2><span class="row-note" id="count-technical"></span></div><div class="row-wrap"><button class="row-arrow left" aria-label="Scroll left">&#8249;</button><div class="row-track" id="track-technical"></div><button class="row-arrow right" aria-label="Scroll right">&#8250;</button></div></section>
+<section class="row" id="participation"><div class="row-head"><h2 class="row-title big">Active Participation</h2><span class="row-note" id="count-participation"></span></div><div class="row-wrap"><button class="row-arrow left" aria-label="Scroll left">&#8249;</button><div class="row-track" id="track-participation"></div><button class="row-arrow right" aria-label="Scroll right">&#8250;</button></div></section>
     <!-- ROW 7: EXPERIENCE -->
     <section class="row" id="experience">
       <div class="row-head"><h2 class="row-title">Experience &mdash; Behind the Scenes</h2></div>
@@ -591,6 +564,7 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
           <p class="meta">InAmigos Foundation &bull; October – November 2026</p>
           <p>Internship focused on AI-assisted web development and exploring modern web technologies.</p>
           <div class="exp-facts"><span class="pill">AI Web Development</span><span class="pill">Internship</span></div>
+          <div class="experience-docs" data-group="inamigos"></div>
         </div>
         <div class="exp-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <div class="exp-ep">Embedded Systems Intern</div>
@@ -598,6 +572,7 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
           <p class="meta">IGTR, Aurangabad / Chhatrapati Sambhajinagar</p>
           <p>Internship experience focused on learning and working around embedded systems.</p>
           <div class="exp-facts"><span class="pill">15 Days</span><span class="pill">Embedded Systems</span></div>
+          <div class="experience-docs" data-group="igtr"></div>
         </div>
         <div class="exp-card reveal"><svg class="visual-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
           <div class="exp-ep">Workshop</div>
@@ -605,10 +580,13 @@ body{background:#08090a} .nav-logo,.hero-title{color:#e5e7eb;background:linear-g
           <p class="meta">Royal Oaks World High School</p>
           <p>Participated in conducting a three-day workshop introducing students to AI, robotics and electronics.</p>
           <div class="exp-facts"><span class="pill">3 Days</span><span class="pill">Workshop Contributor</span><span class="pill">~150&ndash;200 Students</span><span class="pill">AI &amp; Robotics</span></div>
+          <div class="experience-docs" data-group="royal-oaks"></div>
         </div>
+        <div class="exp-card reveal"><div class="credential-symbol" aria-hidden="true">DE</div><div class="exp-ep">Language Course</div><h3>German 1</h3><p class="meta">NPTEL</p><p>German language learning and certification.</p><div class="experience-docs" data-group="nptel"></div></div>
       </div>
     </section>
 
+<section class="row" id="achievements"><div class="row-head"><h2 class="row-title big">Achievements & Recognition</h2><span class="row-note" id="count-achievement"></span></div><div class="row-wrap"><button class="row-arrow left" aria-label="Scroll left">&#8249;</button><div class="row-track" id="track-achievement"></div><button class="row-arrow right" aria-label="Scroll right">&#8250;</button></div></section>
     <!-- ROW 8: ABOUT -->
     <section class="row" id="about">
       <div class="row-head"><h2 class="row-title">About Me</h2></div>
@@ -850,7 +828,7 @@ const secObs = new IntersectionObserver(entries => {
     }
   });
 }, {rootMargin:'-45% 0px -50% 0px'});
-['home','skills','projects','achievements','education','experience','about'].forEach(id => {
+['home','skills','projects','certifications','participation','achievements','education','experience','about'].forEach(id => {
   const el = document.getElementById(id);
   if(el) secObs.observe(el);
 });
@@ -920,27 +898,31 @@ function closeCert(){
   certFrame.src = '';
   document.body.style.overflow = '';
 }
-const certTrack = document.getElementById('certificateTrack');
-certTrack.addEventListener('click', e => {const tile=e.target.closest('.cert-tile'); if(tile) openCert(tile.dataset.src,tile.dataset.title);});
-// Optional manifest: add certificate filenames in certificates.json next to index.html.
-fetch('./certificates.json').then(r=>{if(!r.ok) throw Error('No manifest');return r.json();}).then(items=>{
-  if(!Array.isArray(items)) return;
+// Embedded fallback makes the gallery work even when opening index.html locally.
+const defaultCredentials = [{"category": "technical", "file": "matlab-onramp.jpg", "title": "MATLAB Onramp", "org": "MathWorks", "description": ""}, {"category": "technical", "file": "cisco-networking-basics.jpg", "title": "Networking Basics", "org": "Cisco", "description": ""}, {"category": "technical", "file": "cisco-python-essentials.jpg", "title": "Python Essentials", "org": "Cisco", "description": ""}, {"category": "participation", "file": "iet-expo-2025.jpg", "title": "IET Expo 2025", "org": "KK Wagh", "description": "Represented Smart Health Monitoring System as part of a team."}, {"category": "participation", "file": "dipex-2026.jpg", "title": "DIPEX 2026", "org": "Project Exhibition", "description": "Proposed a smart vegetable storage unit for warehouses."}, {"category": "participation", "file": "takshyantra.jpg", "title": "Takshyantra", "org": "Shreeyash College", "description": "Participated in a project competition."}, {"category": "participation", "file": "ai-portfolio-2026.jpg", "title": "Portfolio Making Using AI", "org": "2026", "description": "Participated in an AI-assisted portfolio making event."}, {"category": "participation", "file": "campus-code-hackathon.jpg", "title": "Campus Code", "org": "Live Hackathon", "description": "Designed a dashboard during the hackathon."}, {"category": "experience", "file": "inamigos-selection.jpg", "title": "Selection Certificate", "org": "InAmigos Foundation", "description": "", "group": "inamigos"}, {"category": "experience", "file": "inamigos-completion.jpg", "title": "Completion Certificate", "org": "InAmigos Foundation", "description": "", "group": "inamigos"}, {"category": "experience", "file": "igtr-embedded-internship.jpg", "title": "Internship Certificate", "org": "IGTR", "description": "", "group": "igtr"}, {"category": "experience", "file": "royal-oaks-workshop.jpg", "title": "Workshop Certificate", "org": "Royal Oaks", "description": "", "group": "royal-oaks"}, {"category": "experience", "file": "nptel-german-1.jpg", "title": "German 1 Certificate", "org": "NPTEL", "description": "", "group": "nptel"}, {"category": "achievement", "file": "handwriting-2023.jpg", "title": "First Rank – Handwriting Competition", "org": "2023", "description": "Certificate and cash prize."}, {"category": "achievement", "file": "royal-oaks-recognition.jpg", "title": "Workshop Recognition", "org": "Royal Oaks", "description": "Mug, certificate and cash reward."}, {"category": "achievement", "file": "yuva-verse-idea-storm.jpg", "title": "Second Rank – Idea Storm", "org": "Yuva Verse", "description": "Smart Industrial Sortex System in Food Processing Industries."}];
+function renderCredentials(items){
+  for(const cat of ['technical','participation','achievement']){document.getElementById('track-'+cat).replaceChildren();}
+  document.querySelectorAll('.experience-docs').forEach(el=>el.replaceChildren());
+  const seen=new Set();
   for(const item of items){
-    if(!item || typeof item.file!=='string' || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(item.file) || /[\\/]/.test(item.file)) continue;
-    const src='certificates/'+encodeURIComponent(item.file);
-    if([...certTrack.querySelectorAll('.cert-tile')].some(t=>decodeURIComponent(t.dataset.src)===decodeURIComponent(src))) continue;
-    const tile=document.createElement('button'); tile.className='cert-tile'; tile.dataset.src=src; tile.dataset.title=item.title||item.file;
-    const thumb=document.createElement('div');thumb.className='cert-thumb';
-    const fallback=document.createElement('span');fallback.textContent=/\.pdf$/i.test(item.file)?'PDF certificate':'Certificate';thumb.append(fallback);
-    if(!/\.pdf$/i.test(item.file)){const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();thumb.append(img);}
-    const info=document.createElement('div');info.className='cert-info';
-    const org=document.createElement('div');org.className='org';org.textContent=item.org||'Certificate';
-    const title=document.createElement('h3');title.textContent=tile.dataset.title;
-    const cta=document.createElement('div');cta.className='cert-cta';cta.textContent='▶ View certificate';
-    info.append(org,title,cta);tile.append(thumb,info);certTrack.append(tile);
+    if(!item || typeof item.file!=='string' || !/\.(pdf|jpe?g|png|webp|gif)$/i.test(item.file) || /[\\/]/.test(item.file) || seen.has(item.file)) continue;
+    seen.add(item.file);
+    const src='certificates/'+encodeURIComponent(item.file), title=item.title||item.file;
+    if(item.category==='experience'){
+      const target=[...document.querySelectorAll('.experience-docs')].find(el=>el.dataset.group===item.group);
+      if(!target) continue;
+      const btn=document.createElement('button');btn.type='button';btn.className='doc-button';btn.textContent='▧ '+title;btn.addEventListener('click',()=>openCert(src,title+' – '+(item.org||'')));target.append(btn);continue;
+    }
+    const track=document.getElementById('track-'+(item.category||'technical'));if(!track)continue;
+    const tile=document.createElement('button');tile.type='button';tile.className='cert-tile';
+    const thumb=document.createElement('div');thumb.className='cert-thumb';const fallback=document.createElement('span');fallback.textContent=/\.pdf$/i.test(item.file)?'PDF document':'Preview unavailable';thumb.append(fallback);
+    if(!/\.pdf$/i.test(item.file)){const img=document.createElement('img');img.loading='lazy';img.alt='';img.onerror=()=>img.remove();img.src=src;thumb.append(img);}
+    const info=document.createElement('div');info.className='cert-info';const org=document.createElement('div');org.className='org';org.textContent=item.org||'Certificate';const heading=document.createElement('h3');heading.textContent=title;const desc=document.createElement('p');desc.className='cert-description';desc.textContent=item.description||'';const cta=document.createElement('div');cta.className='cert-cta';cta.textContent='▶ View document';info.append(org,heading,desc,cta);tile.append(thumb,info);tile.addEventListener('click',()=>openCert(src,title));track.append(tile);
   }
-  document.getElementById('certCount').textContent=certTrack.querySelectorAll('.cert-tile').length+' certificates';
-}).catch(()=>{});
+  for(const cat of ['technical','participation','achievement']){document.getElementById('count-'+cat).textContent=document.getElementById('track-'+cat).children.length+' entries';}
+}
+renderCredentials(defaultCredentials);
+fetch('./certificates.json').then(r=>{if(!r.ok)throw Error('No manifest');return r.json();}).then(items=>{if(Array.isArray(items)&&items.length)renderCredentials(items);}).catch(()=>{});
 document.querySelectorAll('.poster').forEach(p=>{p.tabIndex=0;p.addEventListener('click',()=>p.focus());});
 document.getElementById('certClose').addEventListener('click', closeCert);
 modal.addEventListener('click', e => { if(e.target === modal) closeCert(); });
